@@ -9,6 +9,8 @@ using UnityEditor;
 public class ClickMove : MonoBehaviour
 {
     NavMeshAgent agent;
+    [SerializeField]
+    LayerMask groundLayer;
 
     private void Awake()
     {
@@ -22,7 +24,7 @@ public class ClickMove : MonoBehaviour
             
             Ray ray = Camera.main.ScreenPointToRay(pos);
             RaycastHit hit;
-            if(Physics.Raycast(ray, out hit, 100f, LayerMask.GetMask("Ground")))
+            if(Physics.Raycast(ray, out hit, 100f, groundLayer))
             {
                 Debug.DrawLine(ray.origin, hit.point, Color.red, 3f);
                 Debug.Log($"Right click : {hit.point}");

@@ -299,6 +299,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f5f56bf0a4a6e443bc77b190d792e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickMove
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!136 &243213268
 CapsuleCollider:
   m_ObjectHideFlags: 0
