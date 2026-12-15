@@ -4,7 +4,6 @@ using UnityEngine.AI;
 
 public class PlayerDodge : MonoBehaviour
 {
-    [SerializeField] LayerMask groundLayer;
     [SerializeField] float dodgeDistance = 3f;
     NavMeshAgent agent;
     InputAction dodgeAction;
@@ -38,14 +37,16 @@ public class PlayerDodge : MonoBehaviour
         Vector2 mousePos = Mouse.current.position.ReadValue();
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
 
-        if (!Physics.Raycast(ray, out RaycastHit hit, 100f, groundLayer)) return;
+        Plane groundPlane = new Plane(Vector3.up, transform.position);
+        if (!groundPlane.Raycast(ray, out float enter)) return;
+        Vector3 point = ray.GetPoint(enter);
 
-        Vector3 offset = hit.point - transform.position;
+        Vector3 offset = point - transform.position;
         offset.y = 0f;
         offset = Vector3.ClampMagnitude(offset, dodgeDistance);
 
         Vector3 target = transform.position + offset;
-        target.y = hit.point.y;
+        target.y = point.y;
 
         if (agent.Raycast(target, out NavMeshHit navHit))
             target = navHit.position;
