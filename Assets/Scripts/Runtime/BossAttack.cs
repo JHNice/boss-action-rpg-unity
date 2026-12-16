@@ -6,10 +6,20 @@ public class BossAttack : MonoBehaviour
     [SerializeField] GameObject telegraphPrefab;
     [SerializeField] Transform player;
     [SerializeField, Min(0.1f)] float spawnInterval = 3f;
+    
+    Coroutine attackRoutine;
 
     private void Start()
     {
-        StartCoroutine(AttackLoop());
+        attackRoutine = StartCoroutine(AttackLoop());
+    }
+    public void StopAttack()
+    {
+        if(attackRoutine != null)
+        {
+            StopCoroutine(attackRoutine);
+            attackRoutine = null;
+        }
     }
 
     void SpawnTelegraph()

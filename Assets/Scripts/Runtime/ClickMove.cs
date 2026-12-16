@@ -18,22 +18,19 @@ public class ClickMove : MonoBehaviour
     }
     void Update()
     {
-        if(Mouse.current.rightButton.wasPressedThisFrame)
+        if(Mouse.current.rightButton.isPressed)
         {
             Vector2 pos = Mouse.current.position.ReadValue();
-            
+
             Ray ray = Camera.main.ScreenPointToRay(pos);
-            RaycastHit hit;
-            if(Physics.Raycast(ray, out hit, 100f, groundLayer))
+            Plane groundPlane = new Plane(Vector3.up, transform.position);
+            if (!groundPlane.Raycast(ray, out float enter)) return;
+            Vector3 point = ray.GetPoint(enter);
+
+            if (NavMesh.SamplePosition(point, out NavMeshHit navHit, 100f, NavMesh.AllAreas))
             {
-                Debug.DrawLine(ray.origin, hit.point, Color.red, 3f);
-                Debug.Log($"Right click : {hit.point}");
-                agent.SetDestination(hit.point);
-            }
-            else
-            {
-                Debug.DrawRay(ray.origin, ray.direction * 100f, Color.yellow, 3f);
-                Debug.Log("허공");
+                Debug.DrawLine(ray.origin, navHit.position, Color.red, 0.5f);
+                agent.SetDestination(navHit.position);
             }
         }
     }

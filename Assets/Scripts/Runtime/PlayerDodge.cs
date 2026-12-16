@@ -56,6 +56,7 @@ public class PlayerDodge : MonoBehaviour
         agent.ResetPath();
         dodgeTarget = target;
         isDodging = true;
+        agent.isStopped = true;
         nextDodgeTime = Time.time + dodgeCooldown;
     }
 
@@ -72,8 +73,7 @@ public class PlayerDodge : MonoBehaviour
         if (toTarget.magnitude <= step)
         {
             isDodging = false;
+            agent.isStopped = false;
         }
-
-
     }
 }

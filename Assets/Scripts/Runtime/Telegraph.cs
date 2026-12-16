@@ -6,6 +6,7 @@ public class Telegraph : MonoBehaviour
     [SerializeField] LayerMask targetLayer;
     [SerializeField, Min(0.1f)] float radius = 1.5f;
     [SerializeField, Min(1)] int damage = 20;
+    [SerializeField] Transform fill;
     private void Start()
     {
         StartCoroutine(WarnAndExplode());
@@ -13,9 +14,14 @@ public class Telegraph : MonoBehaviour
 
     IEnumerator WarnAndExplode()
     {
-        Debug.Log($"예고 시작 :  { Time.time }");
-        yield return new WaitForSeconds( warningTime );
-        Debug.Log($"폭발 시작 :  { Time.time }");
+        float elapsed = 0f;
+        while (elapsed < warningTime)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / warningTime);
+            fill.localScale = new Vector3(t, 1f, t);
+            yield return null;
+        }
         Explode();
         Destroy(gameObject);
     }
